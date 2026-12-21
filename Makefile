@@ -32,6 +32,9 @@ hadolint: ## Lint the Dockerfile with hadolint (config in .hadolint.yaml)
 	}
 	hadolint Dockerfile
 
+mutation: ## Run the mutation catalogue against the pricing path
+	$(GO) run scripts/mutation/main.go -json mutation-results.json
+
 build-stamped: ## Build all binaries with build provenance stamped via -ldflags
 	@mkdir -p $(BIN)
 	@# Two things this recipe has to get right, and neither is checked by the

@@ -541,7 +541,7 @@ nothing is ever synthesised to fill the gap.
 - [GET /api/corridor/trend](docs/api.md#get-apicorridortrend)
 - [GET /api/chain-heads](docs/api.md#get-apichain-heads) — pin the current stored chain tips
 - Error responses and their machine-readable codes: [docs/errors.md](docs/errors.md)
-- `GET /` single-file UI, no build step
+- `GET /` embedded files, no build step
 
 Beyond the contracts above, two fields to know. **`live`** is on every
 response: `false` means the reading came from history because a live
@@ -633,7 +633,7 @@ its log after every sweep.
 
 ### UI
 
-The interface is one embedded file, `server/index.html`. Its light and dark
+The interface is composed of embedded files (`server/index.html`, `server/app.css`, `server/theme.js`, `server/app.js`). Their light and dark
 colour schemes are recorded, with measured contrast ratios, in
 **[docs/qa/artifacts/272-color-schemes.md](docs/qa/artifacts/272-color-schemes.md)**;
 the browser QA harness that produced the computed colours lives in
@@ -839,3 +839,5 @@ direction for the corridors measured here.
 Apache-2.0. See [LICENSE](LICENSE).
 
 <!-- wave-stale Cjay-Cyber-2 issues 176 174 -->
+
+- [GET /](docs/api.md#get-) embedded files, no build step
